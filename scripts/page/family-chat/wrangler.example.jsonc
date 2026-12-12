@@ -1,0 +1,20 @@
+{
+  // Copy to wrangler.jsonc. Make the KV namespace with: wrangler kv namespace create family-tree-chat
+  "name": "family-tree-chat",
+  "main": "worker.js",
+  "compatibility_date": "2026-06-28",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": true },
+  "kv_namespaces": [{ "binding": "FAMCHAT", "id": "<namespace id>" }],
+  "vars": {
+    "TOKEN": "<random, e.g. python3 -c 'import secrets; print(secrets.token_urlsafe(12))'>",
+    "TREE_URL": "<the tree's claude.ai artifact link>",
+    "OWNER_ID": "<the owner's person id in data.json>",
+    "OWNER_NAME": "<the owner's first name>",
+    "MODEL": "claude-haiku-5-5",
+    "DAILY_CAP": "150",
+    "PER_VISITOR": "30"
+  },
+  "observability": { "enabled": true }
+}

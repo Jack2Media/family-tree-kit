@@ -1,0 +1,55 @@
+{
+  "_readme": "The shape of the tree data. Fictional placeholders only. See guide/page.md for every field. Certainty per parent link: record | probable | possible | family.",
+  "owner": "p1",
+  "built": "2026-12-12",
+  "people": [
+    {
+      "id": "p1",
+      "name": "First Middle Surname",
+      "knownAs": "",
+      "sex": "M",
+      "born": "1990",
+      "bornIn": "Town, County",
+      "died": "",
+      "living": true,
+      "parents": ["p2", "p3"],
+      "parentStatus": {"p2": "family", "p3": "family"},
+      "spouses": [],
+      "children": [],
+      "side": "",
+      "facts": [{"text": "Born 1990 in Town", "source": "M1"}],
+      "sources": ["M1"],
+      "photos": [],
+      "lead": "",
+      "leadLinks": []
+    },
+    {
+      "id": "p3",
+      "name": "Mother Maiden (Married)",
+      "sex": "F",
+      "born": "c. 1962",
+      "bornIn": "",
+      "living": true,
+      "parents": [],
+      "parentStatus": {},
+      "facts": [],
+      "sources": ["M1"],
+      "photos": []
+    }
+  ],
+  "families": [{"parents": ["p2", "p3"], "children": ["p1"], "kind": "married 1988"}],
+  "sources": {
+    "M1": {"kind": "testimony", "text": "Told by the owner, 12 Dec 2026", "noimage": "A memory, so there's no record picture."},
+    "R1": {"kind": "index", "text": "GRO birth index, 1931 Q2, Bedminster 6a 123, mother's maiden name Cole", "link": "https://www.gro.gov.uk/", "file": "sources/records/R1.jpg"}
+  },
+  "research": {
+    "entries": [
+      {"date": "2026-12-12 14:05", "what": "Grandad's birth", "where": "GRO birth index", "how": "Surname, 1928 to 1934, Bristol districts, maiden name Cole", "result": "One match, Bedminster 1931 Q2", "outcome": "found", "people": ["p4"], "links": ["https://www.gro.gov.uk/"]}
+    ]
+  },
+  "next": [
+    {"what": "Parents' marriage", "where": "FreeBMD", "link": "https://www.freebmd.org.uk/", "cost": "free", "confirms": "", "unlocks": ""}
+  ],
+  "setAside": [],
+  "gallery": []
+}

@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Ask about the family</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{
+  --paper:#F5F7F6; --card:#FFFFFF; --ink:#16201C; --muted:#5B6A64; --line:#D3DBD7; --soft:#EAF0ED; --link:#2F5DA8;
+  --f-name:"Newsreader", Georgia, "Times New Roman", serif;
+  --f-ui:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){--paper:#0F1513; --card:#17201D; --ink:#E7EEEA; --muted:#9AAAA3; --line:#2B3833; --soft:#1C2723; --link:#86A8E6; color-scheme:dark}
+}
+:root[data-theme="dark"]{--paper:#0F1513; --card:#17201D; --ink:#E7EEEA; --muted:#9AAAA3; --line:#2B3833; --soft:#1C2723; --link:#86A8E6; color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 var(--f-ui);-webkit-text-size-adjust:100%}
+.wrap{max-width:720px;margin:0 auto;height:100%;height:100dvh;display:flex;flex-direction:column;padding:0 max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0 12px;border-bottom:1px solid var(--line)}
+h1{font:600 22px/1.2 var(--f-name);margin:0;display:flex;align-items:center;gap:8px}
+.who{color:var(--muted);font-size:13px;margin-top:2px}
+.tree{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 14px;text-decoration:none;font-size:14px;white-space:nowrap}
+.tree:hover{border-color:var(--muted)}
+.log{flex:1;overflow-y:auto;padding:16px 0;display:flex;flex-direction:column;gap:12px;overscroll-behavior:contain}
+.empty{color:var(--muted);font-size:14px}
+.msg{max-width:92%;border-radius:14px;padding:9px 13px;line-height:1.55;overflow-wrap:anywhere}
+.msg.q{align-self:flex-end;background:var(--ink);color:var(--paper)}
+.msg.a{align-self:flex-start;background:var(--soft)}
+.msg.a p{margin:0 0 8px}.msg.a p:last-child{margin:0}.msg.a ul{margin:4px 0;padding-left:20px}
+.msg.a a{color:var(--link)}
+.msg .chip{display:inline-block;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:0 8px;color:var(--ink);text-decoration:none;font-weight:600}
+.msg .chip:hover{border-color:var(--muted)}
+.thinking{color:var(--muted);font-style:italic}
+.tools{margin-top:6px}
+.mini{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:3px 11px;font:13px var(--f-ui);cursor:pointer}
+.sug{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:12px}
+.sug button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 13px;font:14px var(--f-ui);cursor:pointer;text-align:left}
+.sug button:hover{border-color:var(--muted)}
+form{display:flex;gap:8px;align-items:flex-end;padding:12px 0 max(16px,env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+textarea{flex:1;min-width:0;resize:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:10px 12px;font:16px/1.4 var(--f-ui);max-height:160px}
+textarea:focus,button:focus-visible,a:focus-visible{outline:2px solid #E0A100;outline-offset:1px}
+.send{border:0;background:var(--ink);color:var(--paper);border-radius:12px;padding:11px 18px;font:600 15px var(--f-ui);cursor:pointer}
+.mic{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:10px 12px;cursor:pointer;line-height:0}
+.mic[aria-pressed="true"]{background:#B5453F;color:#fff;border-color:#B5453F}
+[hidden]{display:none!important}
+@media (max-width:480px){h1{font-size:19px}.tree{padding:5px 11px;font-size:13px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z" fill="currentColor"/></svg>Ask about the family</h1>
+      <div class="who" id="who" hidden></div>
+    </div>
+    <a class="tree" id="tree" target="familytree" rel="noopener">Open the tree</a>
+  </header>
+  <div class="log" id="log" aria-live="polite"><div class="empty" id="empty">Ask anything about the family. Answers come from the tree and say how sure each fact is.</div></div>
+  <div class="sug" id="sug"></div>
+  <form id="form">
+    <textarea id="q" rows="1" placeholder="Ask a question" aria-label="Your question" enterkeyhint="send"></textarea>
+    <button type="button" class="mic" id="mic" hidden aria-pressed="false" aria-label="Talk instead of typing"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4M9 21h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    <button class="send" id="send">Ask</button>
+  </form>
+</div>
+<script>
+"use strict";
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+const params = new URLSearchParams(location.search);
+const KEY = "family-chat-1";
+const S = {meta: null, as: params.get("as") || "", msgs: [], busy: false, ctrl: null};
+
+function store(){ try { sessionStorage.setItem(KEY, JSON.stringify({as: S.as, msgs: S.msgs.slice(-20)})); } catch (_) {} }
+function restore(){
+  try { const o = JSON.parse(sessionStorage.getItem(KEY) || "null"); if (o && o.as === S.as && Array.isArray(o.msgs)) S.msgs = o.msgs; } catch (_) {}
+}
+function cardUrl(id){ return (S.meta ? S.meta.tree : "") + "#p=" + encodeURIComponent(id); }
+function fmt(t){
+  let h = esc(t || "");
+  h = h.replace(/\[\[([a-z0-9_]+)\|([^\]]+)\]\]/gi, (m, id, n) => `<a class="chip" href="${esc(cardUrl(id))}" target="familytree" rel="noopener">${n}</a>`);
+  h = h.replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>");
+  h = h.replace(/(^|[\s(])(https:\/\/[^\s<]+[^\s<.,;:)!?'"])/g, (m, pre, u) => `${pre}<a href="${u}" target="_blank" rel="noopener noreferrer">${u.replace(/^https:\/\/(www\.)?/, "").split(/[/?#]/)[0]}</a>`);
+  return h.split(/\n{2,}/).map(b => {
+    const lines = b.split("\n").filter(l => l.trim());
+    if (!lines.length) return "";
+    if (lines.every(l => /^\s*([-*•]|\d+\.)\s+/.test(l))) return "<ul>" + lines.map(l => "<li>" + l.replace(/^\s*([-*•]|\d+\.)\s+/, "") + "</li>").join("") + "</ul>";
+    return "<p>" + lines.join("<br>") + "</p>";
+  }).join("");
+}
+const plain = t => String(t || "").replace(/\[\[[a-z0-9_]+\|([^\]]+)\]\]/gi, "$1").replace(/\*\*/g, "").replace(/https:\/\/\S+/g, "");
+
+function addMsg(kind, html){
+  $("#empty").hidden = true;
+  const el = document.createElement("div"); el.className = "msg " + kind; el.innerHTML = html;
+  $("#log").appendChild(el); scrollLog(); return el;
+}
+const scrollLog = () => { const l = $("#log"); l.scrollTop = l.scrollHeight; };
+function answerHTML(text){ return fmt(text) + (window.speechSynthesis ? `<div class="tools"><button type="button" class="mini" data-say>Listen</button></div>` : ""); }
+
+/* reading voice: the device's best natural English voice, never the novelty or robot ones */
+const VOICE_JUNK = /\b(Eddy|Flo|Grandma|Grandpa|Reed|Rocko|Sandy|Shelley|Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Good News|Jester|Organ|Superstar|Trinoids|Whisper|Wobble|Zarvox|Fred|Junior|Ralph|Kathy|Princess|Deranged|Hysterical)\b/i;
+function voiceScore(v){
+  if (!v || VOICE_JUNK.test(v.name || "")) return -1;
+  if (!/^en/i.test(v.lang || "")) return -1;
+  let s = 20;
+  if (/premium|siri/i.test(v.name)) s += 50; else if (/natural|neural/i.test(v.name)) s += 48; else if (/enhanced/i.test(v.name)) s += 40; else if (/online/i.test(v.name)) s += 30;
+  if (/\b(Daniel|Arthur|Oliver|Ryan|Guy|Thomas)\b|Google UK English Male/i.test(v.name)) s += 12;
+  if (/^en[-_]GB/i.test(v.lang)) s += 6;
+  return s;
+}
+function say(text, btn){
+  const ss = window.speechSynthesis; if (!ss) return;
+  if (ss.speaking) { ss.cancel(); if (btn && btn.textContent === "Stop") { btn.textContent = "Listen"; return; } }
+  document.querySelectorAll("[data-say]").forEach(b => b.textContent = "Listen");
+  const v = (ss.getVoices() || []).filter(x => voiceScore(x) >= 0).sort((a, b) => voiceScore(b) - voiceScore(a))[0];
+  const u = new SpeechSynthesisUtterance(plain(text)); if (v) { u.voice = v; u.lang = v.lang; } else u.lang = "en-GB";
+  u.onend = u.onerror = () => { if (btn) btn.textContent = "Listen"; };
+  if (btn) btn.textContent = "Stop";
+  ss.speak(u);
+}
+
+async function ask(q){
+  q = (q || "").trim(); if (S.busy || !q) return;
+  S.busy = true; $("#sug").hidden = true; $("#send").textContent = "Stop";
+  addMsg("q", esc(q));
+  const el = addMsg("a", `<span class="thinking">Looking through the tree…</span>`);
+  let text = "", final = null;
+  S.ctrl = new AbortController();
+  try {
+    const r = await fetch("api/ask", {method: "POST", headers: {"content-type": "application/json"}, signal: S.ctrl.signal,
+      body: JSON.stringify({q, as: S.as, history: S.msgs.slice(-10)})});
+    if (!r.ok || !r.body) throw new Error("http");
+    const reader = r.body.pipeThrough(new TextDecoderStream()).getReader();
+    let buf = "", err = null;
+    for (;;) {
+      const {value, done} = await reader.read(); if (done) break;
+      buf += value; let i;
+      while ((i = buf.indexOf("\n\n")) >= 0) {
+        const line = buf.slice(0, i); buf = buf.slice(i + 2);
+        if (!line.startsWith("data: ")) continue;
+        let o; try { o = JSON.parse(line.slice(6)); } catch (_) { continue; }
+        if (o.r) text = "";
+        if (o.t) { text += o.t; el.innerHTML = fmt(text); scrollLog(); }
+        if (o.s && !text) el.innerHTML = `<span class="thinking">${esc(o.s)}</span>`;
+        if (o.s && text) { text = ""; el.innerHTML = `<span class="thinking">${esc(o.s)}</span>`; }
+        if (o.e) err = o.e;
+        if (o.done) final = o.text;
+      }
+    }
+    if (err) { el.innerHTML = `<span class="thinking">${esc(err)}</span>`; }
+    else {
+      const t = (final != null ? final : text).trim() || "Claude couldn't answer just now. Try again.";
+      el.innerHTML = answerHTML(t); el.dataset.text = t;
+      S.msgs.push({role: "user", content: q}, {role: "assistant", content: t}); store();
+    }
+  } catch (e) {
+    el.innerHTML = `<span class="thinking">${e && e.name === "AbortError" ? "Stopped." : "Couldn't reach the family chat. Check the connection and try again."}</span>`;
+  }
+  S.busy = false; S.ctrl = null; $("#send").textContent = "Ask"; scrollLog();
+}
+
+$("#form").addEventListener("submit", e => {
+  e.preventDefault();
+  if (S.busy) { if (S.ctrl) S.ctrl.abort(); return; }
+  stopMic();
+  const q = $("#q").value; $("#q").value = ""; grow(); ask(q);
+});
+$("#q").addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); $("#form").requestSubmit(); } });
+const grow = () => { const t = $("#q"); t.style.height = "auto"; t.style.height = Math.min(t.scrollHeight, 160) + "px"; };
+$("#q").addEventListener("input", grow);
+document.addEventListener("click", e => {
+  const s = e.target.closest("[data-suggest]"); if (s) { ask(s.dataset.suggest); return; }
+  const b = e.target.closest("[data-say]"); if (b) say(b.closest(".msg").dataset.text || "", b);
+});
+
+/* talk instead of typing, where the browser can */
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let rec = null;
+function stopMic(){ if (rec) { try { rec.stop(); } catch (_) {} } }
+if (SR) {
+  $("#mic").hidden = false;
+  $("#mic").addEventListener("click", () => {
+    if (rec) { stopMic(); return; }
+    rec = new SR(); rec.lang = "en-GB"; rec.interimResults = true; rec.continuous = false;
+    const start = $("#q").value ? $("#q").value.replace(/\s*$/, " ") : "";
+    rec.onresult = ev => { let t = ""; for (const r of ev.results) t += r[0].transcript; $("#q").value = start + t; grow(); };
+    rec.onend = rec.onerror = () => { rec = null; $("#mic").setAttribute("aria-pressed", "false"); };
+    $("#mic").setAttribute("aria-pressed", "true");
+    try { rec.start(); } catch (_) { rec = null; $("#mic").setAttribute("aria-pressed", "false"); }
+  });
+}
+
+(async () => {
+  try {
+    const r = await fetch("api/meta?as=" + encodeURIComponent(S.as)); S.meta = await r.json();
+  } catch (_) { S.meta = null; }
+  if (S.meta) {
+    S.as = S.meta.as;
+    $("#tree").href = S.meta.tree + (S.as !== S.meta.owner ? "#as=" + encodeURIComponent(S.as) : "");
+    if (S.as !== S.meta.owner) { $("#who").hidden = false; $("#who").textContent = `Asking as ${S.meta.asName}`; }
+    restore();
+    for (let i = 0; i < S.msgs.length; i += 2) {
+      addMsg("q", esc(S.msgs[i].content));
+      const el = addMsg("a", answerHTML(S.msgs[i + 1] ? S.msgs[i + 1].content : "")); el.dataset.text = S.msgs[i + 1] ? S.msgs[i + 1].content : "";
+    }
+    if (!S.msgs.length) $("#sug").innerHTML = (S.meta.suggest || []).map(s => `<button type="button" data-suggest="${esc(s)}">${esc(s)}</button>`).join("");
+  }
+  setTimeout(() => { if (matchMedia("(pointer:fine)").matches) $("#q").focus(); }, 30);
+})();
+</script>
+</body>
+</html>
