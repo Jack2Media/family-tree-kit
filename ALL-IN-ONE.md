@@ -81,6 +81,10 @@ Keep it out of iCloud Desktop and Documents (iCloud evicted files on the origina
 24. **Place lives in their history.** Add short, sourced context when an event closely overlaps a person's documented place, dates, ship, unit or job. Label possible links honestly. Keep history separate from personal evidence.
 25. **Never identify anyone by face matching.** Names come from the family's words, clothes, dates and where the photo came from.
 26. **Never suggest asking a relative whose memory has gone.**
+27. **Stories read like a storyteller.** Each story opens with a bold summary of one or two sentences, then short chapters headed with one emoji and a specific title, one or two short paragraphs each. Few dates (ages and seasons; the exact dates sit in the facts under it), no office words ("the sources", "recorded here"), shorter but nothing lost. A second reader checks every retold story against what it was written from before it goes on (`guide/stories-and-voice.md`).
+28. **One copy of each photo, and no needless question marks.** The same picture found in two places shows once (the cleaner copy, both sources in its caption); a crop of a bigger photo points to the bigger one. A name tag is sure once a record, a named relative or the photo itself settles who it is; "?" is only for faces nobody knows.
+29. **Papers about the same thing sit together.** Records about one event (same people, same kind, same year) stack into one tile; research entries group into threads; routine page checks fold away out of sight.
+30. **Phone charts get the whole screen.** The phone Lineage shows whole, with no little scroll box inside the page, and the Lineage, Family tree and Wheel each get a Full screen button with drag and pinch. Close, the phone's Back and Escape all return the reader to the same spot (`guide/page.md`).
 
 ## Which file for which job
 
@@ -502,6 +506,16 @@ The first tree grew these over time. Start with the first four.
 - **Ask about the family:** a chat over the tree. On a Claude page the model call takes at most 256 KiB a question, so send the tree trimmed to about 120 KB and give it a tool to search the research log rather than pasting the log in.
 - **Ask about the family for everyone:** on a Claude page, Claude only gives the page its chat for viewers in the owner's organisation, so the family never saw it. A small Cloudflare worker on the owner's own API key runs the same chat for anyone with the link (Claude Haiku 5.5 in the first build, with daily caps; any model API works the same way), with its data made by the page's own code each night. See `scripts/page/family-chat/README.md`.
 - **Notes from the family** on every card, and an **Ideas** board for what's parked.
+- **Evidence stacks** (the first owner, 12 Dec 2026: "if you've got multiple papers talking about the same thing, they can be put together"): records about one event (the same people, the same kind of record, the same year) show as one tile listing them, on cards and on the Evidence tab. Tap it and the records spread out; each opens big; "Put them back" closes it.
+- **Charts on phones get the whole screen** (the first owner, 13 Dec 2026: "give like the tree or lineage or wheel like as much space as possible, instead of having a tiny little window to view it through and pan it through"). First, let the phone Lineage show whole instead of in a short scroll box (the first tree's was a 220 px window over a 372 px chart). Then give the Lineage (phones), Family tree and Wheel a Full screen button: the chart goes fixed under a slim bar (name, a short hint, minus, plus, Close) and fills the rest of the screen. What made it work:
+  - Pan and zoom with a CSS transform on the chart (`transform-origin: 0 0`) driven by pointer events: one finger drags, two pinch, the mouse wheel zooms on a computer. A move under 7 px is a tap, so tapping a person still opens their card, and a drag never does.
+  - Full screen Lineage draws four generations and opens with the person and both parents in view (zoomed out to fit on a phone); the reader pinches in or drags out to the grandparents.
+  - An svg has no `offsetWidth`: measure it with `clientWidth`, or the zoom maths turns to NaN and nothing moves.
+  - Put the button after the chart, not before it, if other code finds the chart as "the first svg" in its box.
+  - Push a history entry on open, so the phone's Back button closes full screen instead of leaving the page.
+  - Listen for Escape in the capture phase, so one press closes the full screen or the card on top of it, not both.
+  - Note the page's scroll position on open and put it back on close. The page gets shorter while a chart is fixed, so the browser saves "top of the page" and jumps there on Back: set `history.scrollRestoration = "manual"` while full screen is open and hand it back after.
+  - Hide floating buttons (the ask button, other Full screen buttons) while it's open, and keep the card above it.
 
 ## Design rules the first owner set
 
@@ -689,6 +703,20 @@ The first tree's owner wanted it "interesting when read or heard, never a list".
 - **The short "play the family story" slideshow and the full story come from the same facts.** Save what's written, rewrite only when that person's facts change (fingerprint the facts), and queue requests rather than rewriting the whole family on every play. Bump an "edition" key when the rules change so every saved story rewrites once.
 - **Their story opens by itself at the top of a person's card.** Listen stays a button people press; nothing reads aloud on its own.
 - **When no death is known,** the story stops ten years after the last record and ends "What happened to X after Y hasn't been found yet."
+
+## Retold stories: a storyteller, not a list (12 December 2026)
+
+The first owner, 12 Dec 2026, about stories that were accurate but hard going: "There are no paragraphs in the text, and there are no bold titles and summaries. It's a bit AI slop and dates ... Try and make it read like a human would read it, almost like a storyteller, like a novel ... Don't lose information ... people like emojis, bold titles, and short paragraphs."
+
+- **Shape:** a bold summary on its own line (who they were and the one thing to remember), then short chapters, each headed `## <one emoji> <title>` with a title of two to six words specific to that life (never "Early life", "Later years" or "Legacy"), then one or two paragraphs of one to three sentences. Three to six chapters for a full life, one or two for a little, only the summary and a paragraph for almost nothing. The last chapter is the open question, only when there is one.
+- **Few dates.** The card already shows birth and death and the facts list holds every exact date, so the story uses a year only where it helps (about one a chapter) and otherwise ages, seasons or "two years later" when the dates prove it.
+- **Retell from the old story plus its sources,** never from memory. Use the strongest model for the writing: on the first tree Opus told the stories clearly better than Sonnet, but it embroidered now and then.
+- **So check every answer in code** and send it back with the reasons, up to three times: any name or capitalised word that isn't in what it was given, any number that isn't (census years are allowed, so a story may name the next census to search), and the shape (summary, headings, paragraph sizes). A rule that rejects a true sentence every night is a bug: The first tree's census-year check threw out the same 20 stories night after night until it was fixed.
+- **Then a second reader** compares each retold story with what it was written from and mends anything that isn't there, listing each fix. Only checked stories go on the page.
+- **Then read them yourself.** The checks missed office language ("the sources say", "no date is given"), how-it-reached-us wording ("sent photographs", "corrected the labels"), filler about the times (lockdowns, wars) the record doesn't tie to the person, and a few facts that drifted (a grandfather called a great-grandfather). Fix those by exact replacements, keyed by person, so a rerun can't undo them.
+- **Bump the story edition** when the rules change, so every saved story is retold once. Work that changes facts or photos changes the fingerprints too: take fresh fingerprints from the final page before building, or good new stories are hidden as out of date.
+- **Recordings catch up.** Until a retold story has its own recording, play the person's last recording (same facts, older words): keep a small map from the new story's spoken-words key to the old file. Record the new ones nearest family first (count steps out from the owner), short couple chapters and slide shorts before full stories, and only as many as fit the room left in the page's file store. Deleting old recordings to make room needs the page owner's own click.
+- **Tidy the facts and the research too:** the facts under a story in a few labelled groups, and research entries joined into threads (one thread per question, newest first), with routine page checks folded away.
 
 ## Life story (the full year-by-year view)
 

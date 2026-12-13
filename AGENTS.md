@@ -72,6 +72,10 @@ Keep it out of iCloud Desktop and Documents (iCloud evicted files on the origina
 24. **Place lives in their history.** Add short, sourced context when an event closely overlaps a person's documented place, dates, ship, unit or job. Label possible links honestly. Keep history separate from personal evidence.
 25. **Never identify anyone by face matching.** Names come from the family's words, clothes, dates and where the photo came from.
 26. **Never suggest asking a relative whose memory has gone.**
+27. **Stories read like a storyteller.** Each story opens with a bold summary of one or two sentences, then short chapters headed with one emoji and a specific title, one or two short paragraphs each. Few dates (ages and seasons; the exact dates sit in the facts under it), no office words ("the sources", "recorded here"), shorter but nothing lost. A second reader checks every retold story against what it was written from before it goes on (`guide/stories-and-voice.md`).
+28. **One copy of each photo, and no needless question marks.** The same picture found in two places shows once (the cleaner copy, both sources in its caption); a crop of a bigger photo points to the bigger one. A name tag is sure once a record, a named relative or the photo itself settles who it is; "?" is only for faces nobody knows.
+29. **Papers about the same thing sit together.** Records about one event (same people, same kind, same year) stack into one tile; research entries group into threads; routine page checks fold away out of sight.
+30. **Phone charts get the whole screen.** The phone Lineage shows whole, with no little scroll box inside the page, and the Lineage, Family tree and Wheel each get a Full screen button with drag and pinch. Close, the phone's Back and Escape all return the reader to the same spot (`guide/page.md`).
 
 ## Which file for which job
 

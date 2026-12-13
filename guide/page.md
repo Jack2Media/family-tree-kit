@@ -55,6 +55,16 @@ The first tree grew these over time. Start with the first four.
 - **Ask about the family:** a chat over the tree. On a Claude page the model call takes at most 256 KiB a question, so send the tree trimmed to about 120 KB and give it a tool to search the research log rather than pasting the log in.
 - **Ask about the family for everyone:** on a Claude page, Claude only gives the page its chat for viewers in the owner's organisation, so the family never saw it. A small Cloudflare worker on the owner's own API key runs the same chat for anyone with the link (Claude Haiku 5.5 in the first build, with daily caps; any model API works the same way), with its data made by the page's own code each night. See `scripts/page/family-chat/README.md`.
 - **Notes from the family** on every card, and an **Ideas** board for what's parked.
+- **Evidence stacks** (the first owner, 12 Dec 2026: "if you've got multiple papers talking about the same thing, they can be put together"): records about one event (the same people, the same kind of record, the same year) show as one tile listing them, on cards and on the Evidence tab. Tap it and the records spread out; each opens big; "Put them back" closes it.
+- **Charts on phones get the whole screen** (the first owner, 13 Dec 2026: "give like the tree or lineage or wheel like as much space as possible, instead of having a tiny little window to view it through and pan it through"). First, let the phone Lineage show whole instead of in a short scroll box (the first tree's was a 220 px window over a 372 px chart). Then give the Lineage (phones), Family tree and Wheel a Full screen button: the chart goes fixed under a slim bar (name, a short hint, minus, plus, Close) and fills the rest of the screen. What made it work:
+  - Pan and zoom with a CSS transform on the chart (`transform-origin: 0 0`) driven by pointer events: one finger drags, two pinch, the mouse wheel zooms on a computer. A move under 7 px is a tap, so tapping a person still opens their card, and a drag never does.
+  - Full screen Lineage draws four generations and opens with the person and both parents in view (zoomed out to fit on a phone); the reader pinches in or drags out to the grandparents.
+  - An svg has no `offsetWidth`: measure it with `clientWidth`, or the zoom maths turns to NaN and nothing moves.
+  - Put the button after the chart, not before it, if other code finds the chart as "the first svg" in its box.
+  - Push a history entry on open, so the phone's Back button closes full screen instead of leaving the page.
+  - Listen for Escape in the capture phase, so one press closes the full screen or the card on top of it, not both.
+  - Note the page's scroll position on open and put it back on close. The page gets shorter while a chart is fixed, so the browser saves "top of the page" and jumps there on Back: set `history.scrollRestoration = "manual"` while full screen is open and hand it back after.
+  - Hide floating buttons (the ask button, other Full screen buttons) while it's open, and keep the card above it.
 
 ## Design rules the first owner set
 
